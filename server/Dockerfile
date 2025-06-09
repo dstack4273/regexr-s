@@ -1,13 +1,14 @@
 FROM php:7.1-fpm
 
 # Install application dependencies
-RUN apt update && \
-    apt install -y debian-keyring debian-archive-keyring apt-transport-https curl && \
+RUN apt update && apt install -y \
+    debian-keyring debian-archive-keyring apt-transport-https curl && \
     curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg  && \
     curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | tee /etc/apt/sources.list.d/caddy-stable.list  && \
     apt update && \
     apt install caddy && \
-    docker-php-ext-install mbstring pdo pdo_mysql
+    docker-php-ext-install mbstring pdo pdo_mysql \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY . /var/www
 COPY Caddyfile /etc/Caddyfile

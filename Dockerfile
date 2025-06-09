@@ -1,4 +1,4 @@
-FROM node:12.18.1
+FROM node:12.18.1-alpine
 #use npm
 
 RUN npm install --global gulp-cli

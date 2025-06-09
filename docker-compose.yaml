@@ -1,13 +1,13 @@
 services:
   regexr:
-    build: .
+    image: dstack4273/regexr-app:0.1
+    container_name: regexr
     ports:
       - "3001:3001"
     depends_on:
       - phpapi
   phpapi:
-    build:
-      dockerfile: server/Dockerfile
-      context: .
+    image: dstack4273/regexr-phpapi:0.1
+    container_name: phpapi
     ports:
       - "9000:80"
