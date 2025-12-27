@@ -1,13 +1,39 @@
+# services:
+#   regexr:
+#     image: dstack4273/regexr-app:0.1
+#     container_name: regexr
+#     # ports:
+#     #   - "3001:3001"
+#     depends_on:
+#       - phpapi
+#   phpapi:
+#     image: dstack4273/regexr-phpapi:0.1
+#     container_name: phpapi
+#     ports:
+#       - "9000:80"
 services:
   regexr:
-    image: dstack4273/regexr-app:0.1
-    container_name: regexr
+    build: .
     ports:
+      - "3000:3000"
       - "3001:3001"
     depends_on:
       - phpapi
   phpapi:
-    image: dstack4273/regexr-phpapi:0.1
-    container_name: phpapi
+    build:
+      dockerfile: server/Dockerfile
+      context: .
     ports:
       - "9000:80"
+  db:
+    image: percona:5.7-centos
+    container_name: regexr-db
+    command: --sql_mode=""
+    environment:
+            MYSQL_ROOT_PASSWORD: 'Impish capacity footgear partyanimal 1234'
+    ports:
+            - "3307:3306"
+    volumes:
+            - datastore:/var/lib/mysql
+    # shamelessly lifted from https://github.com/matrixes/docker-regexr/blob/master/docker-compose.yml
+    # the bootstrap php script establishes the mysql db handle 

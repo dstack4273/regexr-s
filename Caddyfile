@@ -3,17 +3,9 @@
 }
 
 :80 {
-	  root /var/www/
-    @php path /*.php /server/*.php
-    handle @php {
-    	php_fastcgi :9000 {
-            root /var/www
-        }
-    }
+	  root * /var/www/
 
-    @assets path /assets/*.* /assets/*/*.*
-    handle @assets {
-        file_server
-    }
-    reverse_proxy regexr:3000
+      php_fastcgi localhost:9000
+
+      file_server
 }
